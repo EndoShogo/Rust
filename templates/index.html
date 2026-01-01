@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReviewAppRust</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: auto; padding: 20px; }
+        .review { border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .review p { margin: 0 0 5px; }
+        .review-author { font-weight: bold; }
+        .review-date { color: #888; font-size: 0.9em; }
+        form { margin-top: 30px; }
+        input, textarea { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 10px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>reviewlist</h1>
+    <div>
+        {% for review in reviews %}
+        <div class="review">
+            <p class="review-author">{{ review.author }}</p>
+            <p>{{ review.comment }}</p>
+            <p class="review-date">{{ review.created_at | date(format="%Y-%m-%d %H:%M") }}</p>
+        </div>
+        {% else %}
+        <p>no reviews yet.</p>
+        {% endfor %}
+    </div>
+
+    <form action="/submit" method="post">
+        <h2>create post</h2>
+        <div>
+            <label for="author">name:</label>
+            <input type="text" id="author" name="author" required>
+        </div>
+        <div>
+            <label for="comment">comment:</label>
+            <textarea id="comment" name="comment" rows="4" required></textarea>
+        </div>
+        <button type="submit">post</button>
+    </form>
+</body>
+</html>
